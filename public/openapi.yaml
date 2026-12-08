@@ -1,0 +1,280 @@
+openapi: 3.0.3
+info:
+  title: API Biblioteca
+  description: API REST de una biblioteca conectada a Supabase.
+  version: 1.0.0
+
+servers:
+  - url: /api
+
+tags:
+  - name: Estado
+  - name: Categorías
+  - name: Autores
+  - name: Socios
+  - name: Libros
+
+paths:
+  /health:
+    get:
+      tags:
+        - Estado
+      summary: Verifica que la API responde
+      responses:
+        '200':
+          description: API funcionando
+
+  /categorias:
+    get:
+      tags:
+        - Categorías
+      summary: Lista las categorías
+      responses:
+        '200':
+          description: Lista de categorías
+        '500':
+          description: Error del servidor
+
+  /autores:
+    get:
+      tags:
+        - Autores
+      summary: Lista todos los autores
+      responses:
+        '200':
+          description: Lista de autores
+        '500':
+          description: Error del servidor
+
+  /socios:
+    get:
+      tags:
+        - Socios
+      summary: Lista todos los socios
+      responses:
+        '200':
+          description: Lista de socios
+        '500':
+          description: Error del servidor
+
+  /libros:
+    get:
+      tags:
+        - Libros
+      summary: Consulta todos los libros
+      responses:
+        '200':
+          description: Lista de libros
+        '500':
+          description: Error del servidor
+
+    post:
+      tags:
+        - Libros
+      summary: Registra un nuevo libro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Libro'
+            example:
+              titulo: Fundamentos de Programación
+              isbn: "9781234567897"
+              anio_publicacion: 2024
+              ejemplares_disponibles: 5
+              categoria_id: 1
+              autor_id: 1
+      responses:
+        '201':
+          description: Libro registrado correctamente
+        '400':
+          description: Datos incorrectos o inválidos
+        '409':
+          description: El ISBN ya está registrado
+        '500':
+          description: Error del servidor
+
+  /libros/{id}:
+    get:
+      tags:
+        - Libros
+      summary: Consulta un libro por su ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del libro
+          schema:
+            type: integer
+            format: int64
+          example: 1
+      responses:
+        '200':
+          description: Libro encontrado
+        '404':
+          description: Libro no encontrado
+        '500':
+          description: Error del servidor
+    put:
+      tags:
+        - Libros
+      summary: Modifica un libro existente
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del libro
+          schema:
+            type: integer
+            format: int64
+          example: 5
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Libro'
+            example:
+              titulo: Fundamentos de Programación Actualizado
+              isbn: "9781234567897"
+              anio_publicacion: 2025
+              ejemplares_disponibles: 8
+              categoria_id: 1
+              autor_id: 1
+      responses:
+        '200':
+          description: Libro modificado correctamente
+        '400':
+          description: Datos incorrectos
+        '404':
+          description: Libro no encontrado
+        '409':
+          description: ISBN duplicado
+        '500':
+          description: Error del servidor
+    delete:
+      tags:
+        - Libros
+      summary: Elimina un libro existente
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del libro
+          schema:
+            type: integer
+            format: int64
+          example: 5
+      responses:
+        '200':
+          description: Libro eliminado correctamente
+        '400':
+          description: ID incorrecto
+        '404':
+          description: Libro no encontrado
+        '409':
+          description: El libro tiene préstamos registrados
+        '500':
+          description: Error del servidor
+  /prestamos:
+    get:
+      tags:
+        - Préstamos
+      summary: Consulta todos los préstamos
+      responses:
+        '200':
+          description: Lista de préstamos
+        '500':
+          description: Error del servidor   
+    post:
+      tags:
+        - Préstamos
+      summary: Registra un nuevo préstamo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - libro_id
+                - socio_id
+              properties:
+                libro_id:
+                  type: integer
+                socio_id:
+                  type: integer
+            example:
+              libro_id: 1
+              socio_id: 1
+      responses:
+        '201':
+          description: Préstamo registrado correctamente
+        '400':
+          description: Datos incorrectos
+        '404':
+          description: Libro o socio no encontrado
+        '409':
+          description: No hay ejemplares disponibles
+        '500':
+          description: Error del servidor     
+  /prestamos/{id}/devolver:
+    put:
+      tags:
+        - Préstamos
+      summary: Devuelve un libro prestado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del préstamo
+          schema:
+            type: integer
+            format: int64
+          example: 3
+      responses:
+        '200':
+          description: Libro devuelto correctamente
+        '400':
+          description: ID incorrecto
+        '404':
+          description: Préstamo no encontrado
+        '409':
+          description: El préstamo ya fue devuelto
+        '500':
+          description: Error del servidor         
+components:
+  schemas:
+    Libro:
+      type: object
+      required:
+        - titulo
+        - isbn
+        - categoria_id
+        - autor_id
+      properties:
+        titulo:
+          type: string
+          minLength: 1
+        isbn:
+          type: string
+          minLength: 1
+        anio_publicacion:
+          type: integer
+          nullable: true
+          minimum: 1000
+          maximum: 2100
+        ejemplares_disponibles:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          default: 1
+        categoria_id:
+          type: integer
+          format: int64
+          minimum: 1
+        autor_id:
+          type: integer
+          format: int64
+          minimum: 1

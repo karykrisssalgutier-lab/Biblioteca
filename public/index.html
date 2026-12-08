@@ -1,0 +1,1841 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca Digital | UCENM</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+<style>
+:root {
+    --verde: #142f28;
+    --verde-oscuro: #0b211b;
+    --verde-claro: #245143;
+    --dorado: #c9a363;
+    --crema: #f6f3eb;
+    --blanco: #ffffff;
+    --texto: #19352d;
+    --gris: #586960;
+    --borde: #e3ded2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1280px;
+    margin: auto;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: var(--verde-oscuro);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #ffffff18;
+}
+
+.navegacion {
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--dorado);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: var(--dorado);
+}
+
+.logo svg {
+    width: 34px;
+    height: 34px;
+}
+
+.marca h2 {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 3px;
+    font-size: 26px;
+}
+
+.marca small {
+    color: var(--dorado);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--dorado);
+}
+
+.boton-nav {
+    border: 1px solid var(--dorado);
+    padding: 12px 18px;
+    border-radius: 5px;
+    color: var(--dorado);
+}
+
+/* PORTADA PRINCIPAL */
+
+.portada {
+    min-height: 610px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    color: white;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9,31,24,.98),
+            rgba(9,31,24,.88) 45%,
+            rgba(9,31,24,.30)
+        ),
+        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1920&q=85')
+        center/cover;
+}
+
+.portada-contenido {
+    max-width: 760px;
+    padding: 90px 0 120px;
+    animation: aparecer .9s ease;
+}
+
+.etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--dorado);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.etiqueta::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: currentColor;
+}
+
+.portada h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5.3vw, 76px);
+    font-weight: 500;
+    line-height: 1.14;
+    margin: 25px 0;
+}
+
+.portada h1 span {
+    color: var(--dorado);
+    font-style: italic;
+}
+
+.portada p {
+    color: #e0e8e2;
+    font-size: 15px;
+    line-height: 1.95;
+    max-width: 620px;
+}
+
+.botones {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 17px 24px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.boton svg {
+    width: 18px;
+}
+
+.boton-dorado {
+    background: var(--dorado);
+    color: var(--verde-oscuro);
+}
+
+.boton-dorado:hover {
+    background: #e5c58d;
+    transform: translateY(-3px);
+}
+
+.boton-transparente {
+    border: 1px solid #ffffff60;
+    color: white;
+}
+
+.boton-transparente:hover {
+    background: #ffffff15;
+    transform: translateY(-3px);
+}
+
+/* ESTADÍSTICAS */
+
+.estadisticas {
+    position: relative;
+    margin-top: -55px;
+    z-index: 2;
+}
+
+.estadisticas-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 15px 50px #142f2814;
+    border-bottom: 3px solid var(--dorado);
+}
+
+.estadistica {
+    padding: 30px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.estadistica:not(:last-child) {
+    border-right: 1px solid var(--borde);
+}
+
+.estadistica-icono {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #f2ecdf;
+    color: #9e793d;
+}
+
+.estadistica-icono svg {
+    width: 27px;
+    height: 27px;
+}
+
+.numero {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.estadistica p {
+    font-size: 12px;
+    color: var(--gris);
+    margin-top: 4px;
+}
+
+/* SECCIONES */
+
+.seccion {
+    padding: 95px 0;
+}
+
+.encabezado-seccion {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 48px;
+}
+
+.encabezado-seccion .etiqueta {
+    color: #926b32;
+}
+
+.encabezado-seccion h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 47px);
+    font-weight: 500;
+    margin: 15px 0 20px;
+}
+
+.linea {
+    width: 65px;
+    height: 2px;
+    background: var(--dorado);
+    margin: 0 auto 20px;
+}
+
+.encabezado-seccion p {
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* SERVICIOS */
+
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.servicio {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    padding: 30px;
+    border-radius: 10px;
+    background: linear-gradient(140deg, #21483b, #102d24);
+    color: white;
+    border: 1px solid #b79a5940;
+    transition: .35s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.servicio::before {
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid #c9a36320;
+    border-radius: 50%;
+    right: -65px;
+    top: -65px;
+}
+
+.servicio::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--dorado);
+    transition: .4s;
+}
+
+.servicio:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px #142f2830;
+    border-color: var(--dorado);
+}
+
+.servicio:hover::after {
+    width: 100%;
+}
+
+.servicio-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.servicio-icono {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    background: #c9a36316;
+    border: 1px solid #c9a36355;
+    border-radius: 12px;
+    color: var(--dorado);
+}
+
+.servicio-icono svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.5;
+}
+
+.servicio-numero {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: #c9a36385;
+}
+
+.servicio h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin: 23px 0 12px;
+}
+
+.servicio p {
+    color: #d5e0d8;
+    font-size: 13px;
+    line-height: 1.85;
+    flex: 1;
+}
+
+.servicio-enlace {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--dorado);
+    border-top: 1px solid #ffffff20;
+    padding-top: 18px;
+    margin-top: 25px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.servicio-enlace svg {
+    width: 19px;
+}
+
+/* CATÁLOGO */
+
+.catalogo {
+    background: #ede9df;
+    border-top: 1px solid var(--borde);
+}
+
+.filtros {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.buscador {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    padding: 0 20px;
+}
+
+.buscador svg {
+    color: #9e793d;
+    width: 21px;
+    flex-shrink: 0;
+}
+
+.buscador input {
+    width: 100%;
+    padding: 17px 0;
+    outline: none;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+.buscador:focus-within {
+    border-color: #a37a3c;
+    box-shadow: 0 0 0 3px #c9a36325;
+}
+
+.filtros select {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    padding: 15px 20px;
+    color: var(--texto);
+    font-size: 13px;
+    min-width: 230px;
+}
+
+.resultados {
+    color: var(--gris);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.libros-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.libro {
+    overflow: hidden;
+    border-radius: 9px;
+    background: white;
+    border: 1px solid var(--borde);
+    transition: .35s;
+    display: flex;
+    flex-direction: column;
+}
+
+.libro:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px #142f2818;
+}
+
+.libro-imagen {
+    height: 265px;
+    background: radial-gradient(
+        ellipse at center,
+        #f7f4ec,
+        #ded8ca
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 900px;
+}
+
+/* PORTADAS DE LIBROS CORREGIDAS */
+
+.cubierta {
+    width: 170px;
+    max-width: 78%;
+    height: 215px;
+    border-radius: 3px 7px 7px 3px;
+    background: var(--color-libro, #204438);
+    box-shadow:
+        5px 5px 0 #b9ad94,
+        8px 8px 0 #f1e8d3,
+        15px 20px 25px #00000035;
+    padding: 8px;
+    transform: rotateY(-12deg) rotateZ(-3deg);
+    transition: .4s;
+    color: #f1d6a0;
+}
+
+.libro:hover .cubierta {
+    transform: rotateY(0) rotateZ(0) scale(1.04);
+}
+
+.cubierta-interior {
+    height: 100%;
+    border: 1px solid #d7b77c80;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    padding: 15px 5px;
+}
+
+.cubierta-interior svg {
+    width: 28px;
+    height: 28px;
+    stroke-width: 1.4;
+    flex-shrink: 0;
+}
+
+.cubierta h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    width: 100%;
+    text-align: center;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+    overflow: hidden;
+}
+
+.cubierta h4.titulo-largo {
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.cubierta small {
+    font-size: 9px;
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.libro-info {
+    padding: 24px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.libro-categoria {
+    color: #926b32;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.libro-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin: 10px 0;
+    min-height: 60px;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+.libro-info p {
+    color: var(--gris);
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.disponibilidad {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 11px;
+    margin-top: 17px;
+    border-radius: 4px;
+    background: #e7f1e9;
+    color: #286442;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.disponibilidad svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.agotado {
+    background: #f8e6e1;
+    color: #a33d32;
+}
+
+.mensaje {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px;
+    color: var(--gris);
+    background: white;
+    border-radius: 8px;
+}
+
+/* TECNOLOGÍAS */
+
+.tecnologias {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.tecnologia {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    text-align: center;
+    padding: 35px 20px;
+    transition: .3s;
+}
+
+.tecnologia:hover {
+    border-color: var(--dorado);
+    transform: translateY(-5px);
+}
+
+.tecnologia svg {
+    width: 42px;
+    height: 42px;
+    color: var(--verde-claro);
+    stroke-width: 1.5;
+}
+
+.tecnologia h3 {
+    font-size: 16px;
+    margin: 18px 0 10px;
+}
+
+.tecnologia p {
+    font-size: 13px;
+    color: var(--gris);
+    line-height: 1.8;
+}
+
+/* DOCUMENTACIÓN */
+
+.documentacion {
+    background: linear-gradient(120deg, #102d24, #245143);
+    color: white;
+    padding: 65px 0;
+    border-top: 3px solid var(--dorado);
+}
+
+.documentacion-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.documentacion h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 37px;
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.documentacion p {
+    color: #d5e0d8;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 700px;
+}
+
+.estado-api {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    font-size: 12px;
+    color: #d6e3d8;
+}
+
+.punto {
+    width: 9px;
+    height: 9px;
+    background: #d7ad59;
+    border-radius: 50%;
+}
+
+.punto.activo {
+    background: #65d995;
+    box-shadow: 0 0 10px #65d995;
+    animation: pulso 2s infinite;
+}
+
+.punto.error {
+    background: #ee8076;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: #0b211b;
+    color: #cbd8cf;
+    padding: 65px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 55px;
+}
+
+footer h3 {
+    color: var(--dorado);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+footer p,
+footer a {
+    font-size: 13px;
+    line-height: 2.1;
+}
+
+footer a {
+    display: block;
+}
+
+footer a:hover {
+    color: var(--dorado);
+}
+
+.footer-final {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid #ffffff18;
+    margin-top: 45px;
+    padding-top: 25px;
+    font-size: 11px;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulso {
+    50% {
+        box-shadow: 0 0 0 6px #65d99520;
+    }
+}
+
+/* DISEÑO ADAPTABLE */
+
+@media (max-width: 1050px) {
+    .libros-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .estadistica {
+        gap: 10px;
+        padding: 25px 12px;
+    }
+}
+
+@media (max-width: 800px) {
+    html {
+        scroll-padding-top: 165px;
+    }
+
+    .navegacion {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 18px 0;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .servicios-grid,
+    .libros-grid,
+    .tecnologias,
+    .estadisticas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .estadistica {
+        border-bottom: 1px solid var(--borde);
+    }
+
+    .documentacion-contenido {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .portada {
+        min-height: 570px;
+    }
+}
+
+@media (max-width: 520px) {
+    .marca h2 {
+        font-size: 22px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .servicios-grid,
+    .libros-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros {
+        flex-direction: column;
+    }
+
+    .filtros select {
+        width: 100%;
+    }
+
+    .estadistica-icono {
+        width: 38px;
+        height: 38px;
+    }
+
+    .estadistica-icono svg {
+        width: 21px;
+    }
+
+    .numero {
+        font-size: 28px;
+    }
+
+    .seccion {
+        padding: 65px 0;
+    }
+
+    .footer-final {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header>
+    <div class="contenedor navegacion">
+
+        <a class="marca" href="#inicio">
+            <div class="logo">
+                <i data-lucide="landmark"></i>
+            </div>
+            <div>
+                <h2>BIBLIOTECA</h2>
+                <small>BIBLIOTECA DIGITAL</small>
+            </div>
+        </a>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#tecnologia">Tecnología</a>
+            <a class="boton-nav" href="/docs/">
+                Documentación API
+            </a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<!-- PORTADA PRINCIPAL -->
+
+<section class="portada" id="inicio">
+    <div class="contenedor">
+        <div class="portada-contenido">
+
+            <span class="etiqueta">
+                Innovación y conocimiento
+            </span>
+
+            <h1>
+                Un universo de conocimiento,
+                <span>una biblioteca digital.</span>
+            </h1>
+
+            <p>
+                Plataforma de gestión bibliotecaria que integra
+                tecnología, organización y acceso a la información
+                mediante una arquitectura API REST, facilitando
+                la administración de recursos bibliográficos
+                y servicios académicos.
+            </p>
+
+            <div class="botones">
+                <a class="boton boton-dorado" href="#catalogo">
+                    <i data-lucide="book-open"></i>
+                    Explorar catálogo
+                    <i data-lucide="arrow-right"></i>
+                </a>
+
+                <a class="boton boton-transparente" href="/docs/">
+                    <i data-lucide="code-2"></i>
+                    Documentación API
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ESTADÍSTICAS -->
+
+<section class="estadisticas contenedor">
+    <div class="estadisticas-grid">
+
+        <div class="estadistica">
+            <div class="estadistica-icono">
+                <i data-lucide="library-big"></i>
+            </div>
+            <div>
+                <div class="numero" id="totalLibros">—</div>
+                <p>Libros registrados</p>
+            </div>
+        </div>
+
+        <div class="estadistica">
+            <div class="estadistica-icono">
+                <i data-lucide="feather"></i>
+            </div>
+            <div>
+                <div class="numero" id="totalAutores">—</div>
+                <p>Autores</p>
+            </div>
+        </div>
+
+        <div class="estadistica">
+            <div class="estadistica-icono">
+                <i data-lucide="layers"></i>
+            </div>
+            <div>
+                <div class="numero" id="totalCategorias">—</div>
+                <p>Categorías</p>
+            </div>
+        </div>
+
+        <div class="estadistica">
+            <div class="estadistica-icono">
+                <i data-lucide="users-round"></i>
+            </div>
+            <div>
+                <div class="numero" id="totalSocios">—</div>
+                <p>Socios registrados</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICIOS -->
+
+<section class="seccion" id="servicios">
+    <div class="contenedor">
+
+        <div class="encabezado-seccion">
+            <span class="etiqueta">Nuestros servicios</span>
+            <h2>Gestión bibliotecaria inteligente</h2>
+            <div class="linea"></div>
+            <p>
+                Seis servicios integrados para administrar
+                eficientemente los recursos de nuestra biblioteca.
+            </p>
+        </div>
+
+        <div class="servicios-grid">
+
+            <a class="servicio" href="/docs/#/Libros">
+                <div class="servicio-superior">
+                    <div class="servicio-icono">
+                        <i data-lucide="library-big"></i>
+                    </div>
+                    <span class="servicio-numero">01</span>
+                </div>
+                <h3>Gestión de libros</h3>
+                <p>
+                    Registro, consulta, actualización y eliminación
+                    de los recursos del catálogo bibliográfico.
+                </p>
+                <div class="servicio-enlace">
+                    Explorar servicio
+                    <i data-lucide="arrow-up-right"></i>
+                </div>
+            </a>
+
+            <a class="servicio" href="/docs/#/Autores">
+                <div class="servicio-superior">
+                    <div class="servicio-icono">
+                        <i data-lucide="feather"></i>
+                    </div>
+                    <span class="servicio-numero">02</span>
+                </div>
+                <h3>Autores</h3>
+                <p>
+                    Consulta de los autores registrados y su
+                    información asociada a las obras bibliográficas.
+                </p>
+                <div class="servicio-enlace">
+                    Explorar servicio
+                    <i data-lucide="arrow-up-right"></i>
+                </div>
+            </a>
+
+            <a class="servicio" href="/docs/#/Categorías">
+                <div class="servicio-superior">
+                    <div class="servicio-icono">
+                        <i data-lucide="layers"></i>
+                    </div>
+                    <span class="servicio-numero">03</span>
+                </div>
+                <h3>Categorías</h3>
+                <p>
+                    Clasificación organizada de los libros
+                    según sus diferentes áreas de conocimiento.
+                </p>
+                <div class="servicio-enlace">
+                    Explorar servicio
+                    <i data-lucide="arrow-up-right"></i>
+                </div>
+            </a>
+
+            <a class="servicio" href="/docs/#/Socios">
+                <div class="servicio-superior">
+                    <div class="servicio-icono">
+                        <i data-lucide="contact-round"></i>
+                    </div>
+                    <span class="servicio-numero">04</span>
+                </div>
+                <h3>Socios</h3>
+                <p>
+                    Consulta de los usuarios registrados que
+                    tienen acceso a los servicios bibliotecarios.
+                </p>
+                <div class="servicio-enlace">
+                    Explorar servicio
+                    <i data-lucide="arrow-up-right"></i>
+                </div>
+            </a>
+
+            <a class="servicio" href="/docs/#/Préstamos">
+                <div class="servicio-superior">
+                    <div class="servicio-icono">
+                        <i data-lucide="clipboard-list"></i>
+                    </div>
+                    <span class="servicio-numero">05</span>
+                </div>
+                <h3>Préstamos</h3>
+                <p>
+                    Registro y seguimiento de préstamos con
+                    control de disponibilidad de ejemplares.
+                </p>
+                <div class="servicio-enlace">
+                    Explorar servicio
+                    <i data-lucide="arrow-up-right"></i>
+                </div>
+            </a>
+
+            <a class="servicio" href="/docs/#/Préstamos">
+                <div class="servicio-superior">
+                    <div class="servicio-icono">
+                        <i data-lucide="book-check"></i>
+                    </div>
+                    <span class="servicio-numero">06</span>
+                </div>
+                <h3>Devoluciones</h3>
+                <p>
+                    Registro de devoluciones y actualización
+                    automática de los ejemplares disponibles.
+                </p>
+                <div class="servicio-enlace">
+                    Explorar servicio
+                    <i data-lucide="arrow-up-right"></i>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- CATÁLOGO DINÁMICO -->
+
+<section class="seccion catalogo" id="catalogo">
+    <div class="contenedor">
+
+        <div class="encabezado-seccion">
+            <span class="etiqueta">Colección bibliográfica</span>
+            <h2>Descubre nuestra biblioteca</h2>
+            <div class="linea"></div>
+            <p>
+                Explora los libros registrados y consulta
+                la disponibilidad actual de los ejemplares.
+            </p>
+        </div>
+
+        <div class="filtros">
+            <div class="buscador">
+                <i data-lucide="search"></i>
+                <input
+                    id="buscar"
+                    type="search"
+                    aria-label="Buscar libros"
+                    placeholder="Buscar por título, autor o ISBN..."
+                >
+            </div>
+
+            <select id="filtroCategoria" aria-label="Filtrar categoría">
+                <option value="">Todas las categorías</option>
+            </select>
+        </div>
+
+        <div class="resultados" id="cantidadResultados" aria-live="polite">
+            Consultando catálogo...
+        </div>
+
+        <div class="libros-grid" id="listaLibros">
+            <div class="mensaje">
+                Cargando colección bibliográfica...
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- TECNOLOGÍAS -->
+
+<section class="seccion" id="tecnologia">
+    <div class="contenedor">
+
+        <div class="encabezado-seccion">
+            <span class="etiqueta">Arquitectura del sistema</span>
+            <h2>Tecnología al servicio del conocimiento</h2>
+            <div class="linea"></div>
+            <p>
+                Una arquitectura que integra servicios web,
+                almacenamiento de información y documentación
+                interactiva de la API.
+            </p>
+        </div>
+
+        <div class="tecnologias">
+
+            <div class="tecnologia">
+                <i data-lucide="server"></i>
+                <h3>Node.js y Express</h3>
+                <p>
+                    Desarrollo y procesamiento de las
+                    solicitudes de nuestra API REST.
+                </p>
+            </div>
+
+            <div class="tecnologia">
+                <i data-lucide="database"></i>
+                <h3>Supabase</h3>
+                <p>
+                    Almacenamiento y gestión de información
+                    mediante PostgreSQL.
+                </p>
+            </div>
+
+            <div class="tecnologia">
+                <i data-lucide="cloud"></i>
+                <h3>Netlify</h3>
+                <p>
+                    Plataforma para la ejecución y
+                    publicación de servicios web.
+                </p>
+            </div>
+
+            <div class="tecnologia">
+                <i data-lucide="file-code-2"></i>
+                <h3>Swagger</h3>
+                <p>
+                    Documentación interactiva y pruebas
+                    de los endpoints del sistema.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- DOCUMENTACIÓN API -->
+
+<section class="documentacion">
+    <div class="contenedor documentacion-contenido">
+
+        <div>
+            <span class="etiqueta">Integración tecnológica</span>
+
+            <h2>Explora nuestra API REST</h2>
+
+            <p>
+                Accede a la documentación técnica, consulta los
+                métodos HTTP disponibles y realiza pruebas
+                interactivas de las funcionalidades del sistema.
+            </p>
+
+            <div class="estado-api" role="status">
+                <span class="punto" id="puntoEstado"></span>
+                <span id="estadoAPI">Verificando conexión...</span>
+            </div>
+        </div>
+
+        <a class="boton boton-dorado" href="/docs/">
+            <i data-lucide="terminal"></i>
+            Abrir Swagger
+            <i data-lucide="arrow-right"></i>
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+    <div class="contenedor">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>BIBLIOTECA</h3>
+                <p>
+                    Sistema de gestión bibliotecaria desarrollado
+                    como proyecto académico, integrando servicios
+                    web y tecnologías de bases de datos para
+                    la administración de recursos bibliográficos.
+                </p>
+            </div>
+
+            <div>
+                <h3>Enlaces rápidos</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#servicios">Servicios bibliotecarios</a>
+                <a href="#catalogo">Catálogo bibliográfico</a>
+                <a href="/docs/">Documentación Swagger</a>
+                <a href="/api/health">Estado de la API</a>
+            </div>
+
+            <div>
+                <h3>Información académica</h3>
+                <p>Universidad Cristiana Evangélica Nuevo Milenio</p>
+                <p>UCENM</p>
+                <p>Ingeniería en Sistemas Computacionales</p>
+                <p>Proyecto académico 2026</p>
+            </div>
+
+        </div>
+
+        <div class="footer-final">
+            <span>
+                © 2026 Biblioteca Digital · UCENM
+            </span>
+            <span>
+                Innovación, tecnología y conocimiento.
+            </span>
+        </div>
+
+    </div>
+</footer>
+
+<script>
+
+let libros = [];
+let catalogoCargado = false;
+
+const colores = [
+    '#214638',
+    '#753e32',
+    '#263f59',
+    '#51415d',
+    '#625039',
+    '#304c50'
+];
+
+// Protección de los datos mostrados en HTML.
+
+function escapar(valor) {
+    return String(valor ?? '').replace(/[&<>"']/g, caracter => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[caracter]);
+}
+
+// Traducción visual de títulos conocidos.
+
+function tituloEspanol(titulo) {
+    const traducciones = {
+        'Clean Code': 'Código limpio',
+        'Clean Architecture': 'Arquitectura limpia',
+        'Computer Networks': 'Redes de Computadoras',
+        'Modern Operating Systems': 'Sistemas Operativos Modernos'
+    };
+
+    return Object.prototype.hasOwnProperty.call(traducciones, titulo)
+        ? traducciones[titulo]
+        : titulo;
+}
+
+// Distribución correcta de títulos en las portadas.
+
+function tituloPortada(titulo) {
+
+    const texto = String(titulo ?? '');
+
+    const titulosEspeciales = {
+        'Redes de Computadoras':
+            'Redes de<br>Computadoras',
+
+        'Sistemas Operativos Modernos':
+            'Sistemas<br>Operativos<br>Modernos',
+
+        'Arquitectura limpia':
+            'Arquitectura<br>limpia',
+
+        'Introducción a Bases de Datos':
+            'Introducción a<br>Bases de Datos',
+
+        'Introducción a la Informática':
+            'Introducción a<br>la Informática',
+
+        'Fundamentos de Programación':
+            'Fundamentos de<br>Programación'
+    };
+
+    if (
+        Object.prototype.hasOwnProperty.call(
+            titulosEspeciales,
+            texto
+        )
+    ) {
+        return titulosEspeciales[texto];
+    }
+
+    return escapar(texto);
+}
+
+function actualizarIconos() {
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+}
+
+// Ajuste automático para evitar palabras cortadas.
+
+function ajustarPortadas() {
+
+    document.querySelectorAll('.cubierta h4').forEach(titulo => {
+
+        titulo.style.fontSize = '';
+
+        let tamanio = parseFloat(
+            getComputedStyle(titulo).fontSize
+        );
+
+        while (
+            (
+                titulo.scrollWidth > titulo.clientWidth ||
+                titulo.scrollHeight > 105
+            ) &&
+            tamanio > 9
+        ) {
+            tamanio -= 0.5;
+            titulo.style.fontSize = tamanio + 'px';
+        }
+
+    });
+}
+
+// Consultas a la API REST.
+
+async function consultar(ruta) {
+
+    const respuesta = await fetch('/api/' + ruta, {
+        cache: 'no-store'
+    });
+
+    if (!respuesta.ok) {
+        throw new Error('Error HTTP ' + respuesta.status);
+    }
+
+    return await respuesta.json();
+}
+
+// Animación de los contadores.
+
+function animarNumero(id, total) {
+
+    const elemento = document.getElementById(id);
+
+    if (
+        total === 0 ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+        elemento.textContent = total;
+        return;
+    }
+
+    const inicio = performance.now();
+    const duracion = 850;
+
+    function actualizar(tiempo) {
+
+        const progreso = Math.min(
+            (tiempo - inicio) / duracion,
+            1
+        );
+
+        elemento.textContent = Math.round(total * progreso);
+
+        if (progreso < 1) {
+            requestAnimationFrame(actualizar);
+        }
+    }
+
+    requestAnimationFrame(actualizar);
+}
+
+function nombreAutor(libro) {
+    return libro.autores?.nombre || 'Autor no especificado';
+}
+
+function nombreCategoria(libro) {
+    return libro.categorias?.nombre || 'Sin categoría';
+}
+
+// Permite buscar con o sin tildes.
+
+function normalizar(texto) {
+
+    return String(texto ?? '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+}
+
+// Mostrar libros obtenidos desde Supabase.
+
+function mostrarLibros() {
+
+    if (!catalogoCargado) return;
+
+    const contenedor = document.getElementById('listaLibros');
+
+    const texto = normalizar(
+        document.getElementById('buscar').value
+    );
+
+    const categoria = document
+        .getElementById('filtroCategoria')
+        .value;
+
+    const filtrados = libros.filter(libro => {
+
+        const titulo = tituloEspanol(libro.titulo);
+
+        const informacion = normalizar([
+            titulo,
+            libro.titulo,
+            nombreAutor(libro),
+            libro.isbn
+        ].join(' '));
+
+        return informacion.includes(texto) &&
+            (
+                categoria === '' ||
+                String(libro.categoria_id) === categoria
+            );
+    });
+
+    document.getElementById('cantidadResultados').textContent =
+        filtrados.length === 1
+            ? '1 libro encontrado'
+            : filtrados.length + ' libros encontrados';
+
+    if (filtrados.length === 0) {
+
+        contenedor.innerHTML = `
+            <div class="mensaje">
+                No se encontraron libros con estos criterios.
+            </div>
+        `;
+
+        return;
+    }
+
+    contenedor.innerHTML = filtrados.map((libro, indice) => {
+
+        const tituloOriginal = tituloEspanol(libro.titulo);
+        const titulo = escapar(tituloOriginal);
+        const autor = escapar(nombreAutor(libro));
+        const categoriaLibro = escapar(nombreCategoria(libro));
+
+        const cantidad =
+            Number(libro.ejemplares_disponibles) || 0;
+
+        const color =
+            colores[indice % colores.length];
+
+        const claseTitulo =
+            String(tituloOriginal).length > 23
+                ? 'titulo-largo'
+                : '';
+
+        const disponibilidad = cantidad > 0
+            ? cantidad + (
+                cantidad === 1
+                ? ' ejemplar disponible'
+                : ' ejemplares disponibles'
+            )
+            : 'No disponible';
+
+        return `
+            <article class="libro">
+
+                <div class="libro-imagen">
+
+                    <div class="cubierta"
+                         style="--color-libro:${color}">
+
+                        <div class="cubierta-interior">
+
+                            <i data-lucide="book-open"></i>
+
+                            <h4 class="${claseTitulo}">
+                                ${tituloPortada(tituloOriginal)}
+                            </h4>
+
+                            <small>${autor}</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="libro-info">
+
+                    <span class="libro-categoria">
+                        ${categoriaLibro}
+                    </span>
+
+                    <h3>${titulo}</h3>
+
+                    <p>${autor}</p>
+
+                    <p>
+                        Año: ${escapar(libro.anio_publicacion)}
+                    </p>
+
+                    <p>
+                        ISBN: ${escapar(libro.isbn)}
+                    </p>
+
+                    <span class="disponibilidad
+                        ${cantidad === 0 ? 'agotado' : ''}">
+
+                        <i data-lucide="${
+                            cantidad > 0
+                            ? 'check-circle'
+                            : 'circle-x'
+                        }"></i>
+
+                        ${disponibilidad}
+
+                    </span>
+
+                </div>
+
+            </article>
+        `;
+
+    }).join('');
+
+    actualizarIconos();
+    ajustarPortadas();
+
+    if (document.fonts) {
+        document.fonts.ready.then(ajustarPortadas);
+    }
+}
+
+// Cargar catálogo y estadísticas.
+
+async function cargarDatos() {
+
+    const resultados = await Promise.allSettled([
+        consultar('libros'),
+        consultar('autores'),
+        consultar('categorias'),
+        consultar('socios')
+    ]);
+
+    const identificadores = [
+        'totalLibros',
+        'totalAutores',
+        'totalCategorias',
+        'totalSocios'
+    ];
+
+    resultados.forEach((resultado, indice) => {
+
+        if (
+            resultado.status === 'fulfilled' &&
+            Array.isArray(resultado.value)
+        ) {
+            animarNumero(
+                identificadores[indice],
+                resultado.value.length
+            );
+        }
+
+    });
+
+    if (
+        resultados[2].status === 'fulfilled' &&
+        Array.isArray(resultados[2].value)
+    ) {
+
+        const select =
+            document.getElementById('filtroCategoria');
+
+        resultados[2].value.forEach(categoria => {
+
+            const opcion =
+                document.createElement('option');
+
+            opcion.value = categoria.id;
+            opcion.textContent = categoria.nombre;
+
+            select.appendChild(opcion);
+        });
+    }
+
+    if (
+        resultados[0].status === 'fulfilled' &&
+        Array.isArray(resultados[0].value)
+    ) {
+
+        libros = resultados[0].value;
+        catalogoCargado = true;
+
+        mostrarLibros();
+
+    } else {
+
+        document.getElementById('cantidadResultados').textContent =
+            'Catálogo no disponible';
+
+        document.getElementById('listaLibros').innerHTML = `
+            <div class="mensaje">
+                No se pudo cargar el catálogo.
+                Verifica que la API esté funcionando
+                y actualiza la página.
+            </div>
+        `;
+    }
+}
+
+// Verificar estado de la API.
+
+async function verificarAPI() {
+
+    const estado = document.getElementById('estadoAPI');
+    const punto = document.getElementById('puntoEstado');
+
+    try {
+
+        const datos = await consultar('health');
+
+        if (
+            datos.status === 'ok' &&
+            datos.base_de_datos_configurada
+        ) {
+
+            estado.textContent =
+                'API operativa · Base de datos configurada';
+
+            punto.className = 'punto activo';
+
+        } else {
+
+            estado.textContent =
+                'API disponible · Revisar configuración';
+
+            punto.className = 'punto error';
+        }
+
+    } catch (error) {
+
+        estado.textContent = 'API no disponible';
+        punto.className = 'punto error';
+    }
+}
+
+// Inicialización de la página.
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    actualizarIconos();
+
+    document.getElementById('buscar')
+        .addEventListener('input', mostrarLibros);
+
+    document.getElementById('filtroCategoria')
+        .addEventListener('change', mostrarLibros);
+
+    window.addEventListener('resize', ajustarPortadas);
+
+    cargarDatos();
+    verificarAPI();
+
+});
+
+</script>
+
+</body>
+</html>
