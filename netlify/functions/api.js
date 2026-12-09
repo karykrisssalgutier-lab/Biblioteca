@@ -4,35 +4,68 @@ const { createClient } = require('@supabase/supabase-js');
 
 const app = express();
 const router = express.Router();
+
 app.use(express.json());
 
-// Conexión a Supabase (las llaves vienen de las variables de entorno, nunca del código)
+// ======================================================
+// CONEXIÓN A SUPABASE
+// ======================================================
+
 const url = process.env.SUPABASE_URL;
 const key = process.env.SUPABASE_SECRET_KEY;
+
 const supabase = url && key ? createClient(url, key) : null;
 
-// Ruta de prueba: https://su-sitio.netlify.app/api/health
+// ======================================================
+// ESTADO DE LA API
+// ======================================================
+
 router.get('/health', (req, res) => {
   res.json({
     status: 'ok',
     base_de_datos_configurada: Boolean(supabase),
     version: '2',
-    endpoints: ['categorias', 'autores', 'socios']
+    endpoints: [
+      'categorias',
+      'autores',
+      'socios',
+      'libros',
+      'prestamos'
+    ]
   });
 });
 
-// EJEMPLO de consulta a la BD (ya funciona). Úsenlo como guía para los demás endpoints.
+// ======================================================
+// CONSULTAR TODAS LAS CATEGORÍAS
+// ======================================================
+
 router.get('/categorias', async (req, res) => {
-  if (!supabase) return res.status(500).json({ error: 'Faltan SUPABASE_URL y SUPABASE_SECRET_KEY' });
-  const { data, error } = await supabase.from('categorias').select('*').order('id');
-  if (error) return res.status(500).json({ error: error.message });
-  res.json(data);
+  if (!supabase) {
+    return res.status(500).json({
+      error: 'Base de datos no configurada'
+    });
+  }
+
+  const { data, error } = await supabase
+    .from('categorias')
+    .select('*')
+    .order('id');
+
+  if (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      error: 'No se pudieron consultar las categorías'
+    });
+  }
+
+  return res.status(200).json(data);
 });
 
-// TODO (pareja): agreguen aquí los demás endpoints de la tarea
-//   libros (GET, GET/:id, POST, PUT, DELETE), autores, socios, prestamos...
+// ======================================================
+// CONSULTAR TODOS LOS AUTORES
+// ======================================================
 
-// Consultar todos los autores
 router.get('/autores', async (req, res) => {
   if (!supabase) {
     return res.status(500).json({
@@ -46,15 +79,20 @@ router.get('/autores', async (req, res) => {
     .order('id');
 
   if (error) {
+    console.error(error);
+
     return res.status(500).json({
-      error: error.message
+      error: 'No se pudieron consultar los autores'
     });
   }
 
-  res.status(200).json(data);
+  return res.status(200).json(data);
 });
 
-// Consultar todos los socios
+// ======================================================
+// CONSULTAR TODOS LOS SOCIOS
+// ======================================================
+
 router.get('/socios', async (req, res) => {
   if (!supabase) {
     return res.status(500).json({
@@ -68,67 +106,144 @@ router.get('/socios', async (req, res) => {
     .order('id');
 
   if (error) {
+    console.error(error);
+
     return res.status(500).json({
-      error: error.message
+      error: 'No se pudieron consultar los socios'
     });
   }
 
-  res.status(200).json(data);
+  return res.status(200).json(data);
 });
 
-// Consultar todos los libros
+// ======================================================
+// CONSULTAR LIBROS CON FILTRO OPCIONAL POR CATEGORÍA
+// ======================================================
+
 router.get('/libros', async (req, res) => {
-  if (!supabase) {
+  try {
+    if (!supabase) {
+      return res.status(500).json({
+        error: 'Base de datos no configurada'
+      });
+    }
+
+    const { categoria_id } = req.query;
+
+    let consulta = supabase
+      .from('libros')
+      .select('*, categorias(nombre), autores(nombre)');
+
+    // Aplicar filtro si se proporciona una categoría
+    if (categoria_id !== undefined) {
+
+      if (
+        typeof categoria_id !== 'string' ||
+        !/^\d+$/.test(categoria_id)
+      ) {
+        return res.status(400).json({
+          error: 'El ID de la categoría debe ser un número entero positivo'
+        });
+      }
+
+      const idCategoria = Number(categoria_id);
+
+      if (
+        !Number.isSafeInteger(idCategoria) ||
+        idCategoria <= 0 ||
+        idCategoria > 2147483647
+      ) {
+        return res.status(400).json({
+          error: 'ID de categoría incorrecto'
+        });
+      }
+
+      consulta = consulta.eq(
+        'categoria_id',
+        idCategoria
+      );
+    }
+
+    const { data, error } = await consulta.order('id');
+
+    if (error) {
+      console.error('Error de Supabase:', error);
+
+      return res.status(500).json({
+        error: 'No se pudieron consultar los libros'
+      });
+    }
+
+    return res.status(200).json(data);
+
+  } catch (error) {
+    console.error(error);
+
     return res.status(500).json({
-      error: 'Base de datos no configurada'
+      error: 'Error inesperado del servidor'
     });
   }
-
-  const { data, error } = await supabase
-    .from('libros')
-    .select('*, categorias(nombre), autores(nombre)')
-    .order('id');
-
-  if (error) {
-    return res.status(500).json({
-      error: error.message
-    });
-  }
-
-  res.status(200).json(data);
 });
 
-// Consultar un libro por su ID
+// ======================================================
+// CONSULTAR UN LIBRO POR SU ID
+// ======================================================
+
 router.get('/libros/:id', async (req, res) => {
-  if (!supabase) {
+  try {
+    if (!supabase) {
+      return res.status(500).json({
+        error: 'Base de datos no configurada'
+      });
+    }
+
+    const id = Number(req.params.id);
+
+    if (
+      !Number.isSafeInteger(id) ||
+      id <= 0 ||
+      id > 2147483647
+    ) {
+      return res.status(400).json({
+        error: 'ID del libro incorrecto'
+      });
+    }
+
+    const { data, error } = await supabase
+      .from('libros')
+      .select('*, categorias(nombre), autores(nombre)')
+      .eq('id', id)
+      .maybeSingle();
+
+    if (error) {
+      console.error(error);
+
+      return res.status(500).json({
+        error: 'No se pudo consultar el libro'
+      });
+    }
+
+    if (!data) {
+      return res.status(404).json({
+        error: 'Libro no encontrado'
+      });
+    }
+
+    return res.status(200).json(data);
+
+  } catch (error) {
+    console.error(error);
+
     return res.status(500).json({
-      error: 'Base de datos no configurada'
+      error: 'Error inesperado del servidor'
     });
   }
-
-  const { data, error } = await supabase
-    .from('libros')
-    .select('*, categorias(nombre), autores(nombre)')
-    .eq('id', req.params.id)
-    .maybeSingle();
-
-  if (error) {
-    return res.status(500).json({
-      error: error.message
-    });
-  }
-
-  if (!data) {
-    return res.status(404).json({
-      error: 'Libro no encontrado'
-    });
-  }
-
-  res.status(200).json(data);
 });
 
-// Registrar un nuevo libro
-// R// Registrar un nuevo libro
+// ======================================================
+// REGISTRAR UN NUEVO LIBRO
+// ======================================================
+
 router.post('/libros', async (req, res) => {
   try {
     if (!supabase) {
@@ -146,6 +261,8 @@ router.post('/libros', async (req, res) => {
       autor_id
     } = req.body || {};
 
+    // Validar campos obligatorios
+
     if (
       typeof titulo !== 'string' ||
       !titulo.trim() ||
@@ -161,16 +278,22 @@ router.post('/libros', async (req, res) => {
       });
     }
 
+    // Validar año de publicación
+
     if (
       anio_publicacion != null &&
-      (!Number.isInteger(anio_publicacion) ||
+      (
+        !Number.isInteger(anio_publicacion) ||
         anio_publicacion < 1000 ||
-        anio_publicacion > 2100)
+        anio_publicacion > 2100
+      )
     ) {
       return res.status(400).json({
         error: 'Año de publicación incorrecto'
       });
     }
+
+    // Validar ejemplares disponibles
 
     if (
       !Number.isInteger(ejemplares_disponibles) ||
@@ -181,6 +304,8 @@ router.post('/libros', async (req, res) => {
         error: 'Cantidad de ejemplares incorrecta'
       });
     }
+
+    // Insertar libro en Supabase
 
     const { error } = await supabase
       .from('libros')
@@ -194,11 +319,16 @@ router.post('/libros', async (req, res) => {
       });
 
     if (error) {
+
+      // ISBN duplicado
+
       if (error.code === '23505') {
         return res.status(409).json({
           error: 'El ISBN ya está registrado'
         });
       }
+
+      // Autor o categoría inexistente
 
       if (error.code === '23503') {
         return res.status(400).json({
@@ -206,10 +336,10 @@ router.post('/libros', async (req, res) => {
         });
       }
 
+      console.error('Error de Supabase:', error);
+
       return res.status(500).json({
-        error: 'Error al registrar',
-        codigo: error.code,
-        detalle: error.message
+        error: 'No se pudo registrar el libro'
       });
     }
 
@@ -218,14 +348,18 @@ router.post('/libros', async (req, res) => {
     });
 
   } catch (error) {
+    console.error(error);
+
     return res.status(500).json({
-      error: 'Error inesperado',
-      detalle: error.message
+      error: 'Error inesperado del servidor'
     });
   }
 });
 
-// Modificar un libro existente
+// ======================================================
+// MODIFICAR UN LIBRO EXISTENTE
+// ======================================================
+
 router.put('/libros/:id', async (req, res) => {
   try {
     if (!supabase) {
@@ -246,13 +380,19 @@ router.put('/libros/:id', async (req, res) => {
     } = req.body || {};
 
     // Validar identificador
-    if (!Number.isSafeInteger(id) || id <= 0) {
+
+    if (
+      !Number.isSafeInteger(id) ||
+      id <= 0 ||
+      id > 2147483647
+    ) {
       return res.status(400).json({
         error: 'ID del libro incorrecto'
       });
     }
 
     // Validar campos obligatorios
+
     if (
       typeof titulo !== 'string' ||
       !titulo.trim() ||
@@ -269,11 +409,14 @@ router.put('/libros/:id', async (req, res) => {
     }
 
     // Validar año de publicación
+
     if (
       anio_publicacion != null &&
-      (!Number.isInteger(anio_publicacion) ||
+      (
+        !Number.isInteger(anio_publicacion) ||
         anio_publicacion < 1000 ||
-        anio_publicacion > 2100)
+        anio_publicacion > 2100
+      )
     ) {
       return res.status(400).json({
         error: 'Año de publicación incorrecto'
@@ -281,6 +424,7 @@ router.put('/libros/:id', async (req, res) => {
     }
 
     // Validar ejemplares disponibles
+
     if (
       !Number.isInteger(ejemplares_disponibles) ||
       ejemplares_disponibles < 0 ||
@@ -291,7 +435,8 @@ router.put('/libros/:id', async (req, res) => {
       });
     }
 
-    // Actualizar el libro
+    // Actualizar libro
+
     const { error, count } = await supabase
       .from('libros')
       .update({
@@ -305,6 +450,7 @@ router.put('/libros/:id', async (req, res) => {
       .eq('id', id);
 
     if (error) {
+
       if (error.code === '23505') {
         return res.status(409).json({
           error: 'El ISBN ya está registrado'
@@ -343,7 +489,10 @@ router.put('/libros/:id', async (req, res) => {
   }
 });
 
-// Eliminar un libro
+// ======================================================
+// ELIMINAR UN LIBRO
+// ======================================================
+
 router.delete('/libros/:id', async (req, res) => {
   try {
     if (!supabase) {
@@ -354,7 +503,11 @@ router.delete('/libros/:id', async (req, res) => {
 
     const id = Number(req.params.id);
 
-    if (!Number.isSafeInteger(id) || id <= 0) {
+    if (
+      !Number.isSafeInteger(id) ||
+      id <= 0 ||
+      id > 2147483647
+    ) {
       return res.status(400).json({
         error: 'ID del libro incorrecto'
       });
@@ -366,6 +519,7 @@ router.delete('/libros/:id', async (req, res) => {
       .eq('id', id);
 
     if (error) {
+
       if (error.code === '23503') {
         return res.status(409).json({
           error: 'No se puede eliminar un libro que tiene préstamos registrados'
@@ -397,7 +551,11 @@ router.delete('/libros/:id', async (req, res) => {
     });
   }
 });
-// Consultar todos los préstamos
+
+// ======================================================
+// CONSULTAR TODOS LOS PRÉSTAMOS
+// ======================================================
+
 router.get('/prestamos', async (req, res) => {
   try {
     if (!supabase) {
@@ -433,7 +591,11 @@ router.get('/prestamos', async (req, res) => {
     });
   }
 });
-// Registrar un nuevo préstamo
+
+// ======================================================
+// REGISTRAR UN NUEVO PRÉSTAMO
+// ======================================================
+
 router.post('/prestamos', async (req, res) => {
   try {
     if (!supabase) {
@@ -445,6 +607,7 @@ router.post('/prestamos', async (req, res) => {
     const { libro_id, socio_id } = req.body || {};
 
     // Validar datos obligatorios
+
     if (
       !Number.isSafeInteger(libro_id) ||
       libro_id <= 0 ||
@@ -456,7 +619,8 @@ router.post('/prestamos', async (req, res) => {
       });
     }
 
-    // Ejecutar la función de Supabase
+    // Ejecutar función almacenada en Supabase
+
     const { data, error } = await supabase.rpc(
       'registrar_prestamo',
       {
@@ -466,6 +630,7 @@ router.post('/prestamos', async (req, res) => {
     );
 
     if (error) {
+
       if (
         error.message === 'El libro no existe' ||
         error.message === 'El socio no existe'
@@ -486,9 +651,7 @@ router.post('/prestamos', async (req, res) => {
       console.error('Error de Supabase:', error);
 
       return res.status(500).json({
-error: 'No se pudo registrar el préstamo',
-codigo: error.code,
-detalle: error.message
+        error: 'No se pudo registrar el préstamo'
       });
     }
 
@@ -505,7 +668,11 @@ detalle: error.message
     });
   }
 });
-// Devolver un libro prestado
+
+// ======================================================
+// DEVOLVER UN LIBRO PRESTADO
+// ======================================================
+
 router.put('/prestamos/:id/devolver', async (req, res) => {
   try {
     if (!supabase) {
@@ -516,14 +683,20 @@ router.put('/prestamos/:id/devolver', async (req, res) => {
 
     const id = Number(req.params.id);
 
-    // Validar el identificador
-    if (!Number.isSafeInteger(id) || id <= 0) {
+    // Validar identificador
+
+    if (
+      !Number.isSafeInteger(id) ||
+      id <= 0 ||
+      id > 2147483647
+    ) {
       return res.status(400).json({
         error: 'ID del préstamo incorrecto'
       });
     }
 
-    // Ejecutar la función de Supabase
+    // Ejecutar función almacenada en Supabase
+
     const { data, error } = await supabase.rpc(
       'devolver_prestamo',
       {
@@ -532,6 +705,7 @@ router.put('/prestamos/:id/devolver', async (req, res) => {
     );
 
     if (error) {
+
       if (error.message === 'El préstamo no existe') {
         return res.status(404).json({
           error: error.message
@@ -565,7 +739,38 @@ router.put('/prestamos/:id/devolver', async (req, res) => {
   }
 });
 
-app.use('/api/', router);                                   // Todas las rutas empiezan con /api
-app.use((req, res) => res.status(404).json({ error: 'Ruta no encontrada' }));
+// ======================================================
+// CONFIGURACIÓN DE RUTAS
+// ======================================================
+
+app.use('/api/', router);
+
+// Manejo de rutas inexistentes
+
+app.use((req, res) => {
+  return res.status(404).json({
+    error: 'Ruta no encontrada'
+  });
+});
+
+// Manejo de errores de la API
+
+app.use((error, req, res, next) => {
+  console.error(error);
+
+  if (error.type === 'entity.parse.failed') {
+    return res.status(400).json({
+      error: 'El formato JSON es incorrecto'
+    });
+  }
+
+  return res.status(500).json({
+    error: 'Error inesperado del servidor'
+  });
+});
+
+// ======================================================
+// EXPORTAR FUNCIÓN PARA NETLIFY
+// ======================================================
 
 exports.handler = serverless(app);

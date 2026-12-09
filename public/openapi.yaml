@@ -13,6 +13,7 @@ tags:
   - name: Autores
   - name: Socios
   - name: Libros
+  - name: Préstamos
 
 paths:
   /health:
@@ -61,10 +62,30 @@ paths:
     get:
       tags:
         - Libros
-      summary: Consulta todos los libros
+      summary: Consulta todos los libros o filtra por categoría
+      description: >
+        Devuelve todos los libros registrados.
+        Opcionalmente, permite filtrar los libros
+        mediante el identificador de la categoría.
+      parameters:
+        - name: categoria_id
+          in: query
+          required: false
+          description: >
+            Identificador de la categoría.
+            1 corresponde a Programación y 2 a Redes.
+            Si se deja vacío, se consultan todos los libros.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 2147483647
+          example: 1
       responses:
         '200':
           description: Lista de libros
+        '400':
+          description: ID de categoría incorrecto
         '500':
           description: Error del servidor
 
@@ -108,14 +129,18 @@ paths:
           schema:
             type: integer
             format: int64
+            minimum: 1
           example: 1
       responses:
         '200':
           description: Libro encontrado
+        '400':
+          description: ID incorrecto
         '404':
           description: Libro no encontrado
         '500':
           description: Error del servidor
+
     put:
       tags:
         - Libros
@@ -128,6 +153,7 @@ paths:
           schema:
             type: integer
             format: int64
+            minimum: 1
           example: 5
       requestBody:
         required: true
@@ -153,6 +179,7 @@ paths:
           description: ISBN duplicado
         '500':
           description: Error del servidor
+
     delete:
       tags:
         - Libros
@@ -165,6 +192,7 @@ paths:
           schema:
             type: integer
             format: int64
+            minimum: 1
           example: 5
       responses:
         '200':
@@ -177,6 +205,7 @@ paths:
           description: El libro tiene préstamos registrados
         '500':
           description: Error del servidor
+
   /prestamos:
     get:
       tags:
@@ -186,7 +215,8 @@ paths:
         '200':
           description: Lista de préstamos
         '500':
-          description: Error del servidor   
+          description: Error del servidor
+
     post:
       tags:
         - Préstamos
@@ -203,8 +233,10 @@ paths:
               properties:
                 libro_id:
                   type: integer
+                  minimum: 1
                 socio_id:
                   type: integer
+                  minimum: 1
             example:
               libro_id: 1
               socio_id: 1
@@ -218,7 +250,8 @@ paths:
         '409':
           description: No hay ejemplares disponibles
         '500':
-          description: Error del servidor     
+          description: Error del servidor
+
   /prestamos/{id}/devolver:
     put:
       tags:
@@ -232,6 +265,7 @@ paths:
           schema:
             type: integer
             format: int64
+            minimum: 1
           example: 3
       responses:
         '200':
@@ -243,7 +277,8 @@ paths:
         '409':
           description: El préstamo ya fue devuelto
         '500':
-          description: Error del servidor         
+          description: Error del servidor
+
 components:
   schemas:
     Libro:
