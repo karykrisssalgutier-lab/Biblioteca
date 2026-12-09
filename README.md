@@ -292,6 +292,25 @@ al repositorio de GitHub.
 Las actualizaciones realizadas en la rama principal `main`
 generan automáticamente una nueva publicación del sistema.
 
+## 🧪 Pruebas y validación del sistema
+
+Se realizaron pruebas funcionales mediante Swagger
+para verificar el funcionamiento de la API REST
+publicada en Netlify.
+
+| Prueba realizada | Resultado | Estado HTTP |
+|---|---|---|
+| Estado de la API | Funcionamiento correcto | 200 OK |
+| Consulta de categorías | 2 categorías | 200 OK |
+| Consulta de libros | 7 libros | 200 OK |
+| Filtro por Programación | 5 libros | 200 OK |
+| Filtro por Redes | 2 libros | 200 OK |
+
+Los resultados obtenidos permiten comprobar la correcta
+comunicación entre la API REST y Supabase, así como
+el funcionamiento de las consultas y los filtros
+implementados.
+
 ## 👥 Integrantes
 
 - Kritza Paoli Salazar Posadas.
